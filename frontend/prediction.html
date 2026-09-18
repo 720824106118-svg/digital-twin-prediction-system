@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Engine — TwinSight</title>
+  <meta name="description" content="Run real-time digital twin predictions on industrial equipment using 8 sensor channels with trained machine learning intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/patch.css">`n</head>
+<body>
+
+  <!-- Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo" aria-label="TwinSight – go to home page">
+        <span class="logo-icon" aria-hidden="true">◈</span>
+        <span class="logo-text">TwinSight</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"       class="nav-link">Home</a></li>
+        <li><a href="prediction.html"  class="nav-link active" aria-current="page">Prediction</a></li>
+        <li><a href="performance.html" class="nav-link">Performance</a></li>
+        <li><a href="dataset.html"     class="nav-link">Dataset</a></li>
+        <li><a href="about.html"       class="nav-link">About</a></li>
+        <li><a href="contact.html"     class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="hamburger" id="hamburger"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="navigation" aria-label="Mobile navigation">
+      <ul role="list">
+        <li><a href="index.html"       class="mobile-link">Home</a></li>
+        <li><a href="prediction.html"  class="mobile-link active">Prediction</a></li>
+        <li><a href="performance.html" class="mobile-link">Performance</a></li>
+        <li><a href="dataset.html"     class="mobile-link">Dataset</a></li>
+        <li><a href="about.html"       class="mobile-link">About</a></li>
+        <li><a href="contact.html"     class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════════ -->
+  <main id="main-content" class="page-main section">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header text-center animate-fade-up">
+        <div class="badge-pill mb-3">
+          <span class="badge-dot" aria-hidden="true"></span>
+          ⚡ Live ML Inference Engine
+        </div>
+        <h1 class="page-title">Digital Twin Health Prediction</h1>
+        <p class="page-subtitle">
+          Feed 8 real-time sensor parameters into our trained machine learning model to diagnose equipment operational health, classify failure risks, and obtain actionable maintenance protocols.
+        </p>
+      </div>
+
+      <!-- Quick Preset Toolbar -->
+      <div class="presets-bar glass-card mb-4 p-3 animate-fade-up">
+        <div class="presets-header">
+          <span class="presets-title"><i class="fa-solid fa-wand-magic-sparkles text-cyan"></i> 1-Click Test Presets:</span>
+          <span class="presets-desc">Load pre-configured realistic operational scenarios to test the model instantly:</span>
+        </div>
+        <div class="presets-buttons">
+          <button type="button" class="btn btn-sm btn-ghost preset-btn" id="preset-normal">
+            <i class="fa-solid fa-circle-check text-green"></i> Normal State
+          </button>
+          <button type="button" class="btn btn-sm btn-ghost preset-btn" id="preset-warning">
+            <i class="fa-solid fa-triangle-exclamation text-amber"></i> Warning Anomaly
+          </button>
+          <button type="button" class="btn btn-sm btn-ghost preset-btn" id="preset-critical">
+            <i class="fa-solid fa-radiation text-red"></i> Critical Failure
+          </button>
+        </div>
+      </div>
+
+      <div class="prediction-grid">
+
+        <!-- Left Column: Input Form Card -->
+        <section class="pred-form-card glass-card animate-fade-up" aria-labelledby="form-heading">
+          <div class="card-header border-bottom pb-3 mb-4">
+            <h2 id="form-heading" class="card-title h4 m-0">
+              <i class="fa-solid fa-sliders text-cyan mr-2"></i> Telemetry Sensor Channels
+            </h2>
+            <p class="text-secondary text-sm m-0 mt-1">Provide current equipment telemetry readings for inference analysis.</p>
+          </div>
+
+          <form id="prediction-form" novalidate>
+            <div class="sensor-inputs-grid">
+
+              <!-- Temperature -->
+              <div class="form-group">
+                <label for="temperature" class="form-label">
+                  <span class="label-title"><i class="fa-solid fa-thermometer-half text-cyan"></i> Temperature</span>
+                  <span class="label-unit">°C</span>
+                </label>
+                <div class="input-wrap">
+                  <input type="number" id="temperature" name="temperature" class="form-input"
+                         placeholder="e.g. 52.5" step="0.1" min="-50" max="500" required>
+                  <span class="input-badge">15–80 °C</span>
+                </div>
+                <span class="error-msg" id="temperature-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Vibration -->
+              <div class="form-group">
+                <label for="vibration" class="form-label">
+                  <span class="label-title"><i class="fa-solid fa-wave-square text-violet"></i> Vibration</span>
+                  <span class="label-unit">mm/s</span>
+                </label>
+                <div class="input-wrap">
+                  <input type="number" id="vibration" name="vibration" class="form-input"
+                         placeholder="e.g. 2.15" step="0.01" min="0" max="100" required>
+                  <span class="input-badge">0–5 mm/s</span>
+                </div>
+                <span class="error-msg" id="vibration-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Pressure -->
+              <div class="form-group">
+                <label for="pressure" class="form-label">
+                  <span class="label-title"><i class="fa-solid fa-compress-arrows-alt text-amber"></i> Pressure</span>
+                  <span class="label-unit">bar</span>
+                </label>
+                <div class="input-wrap">
+                  <input type="number" id="pressure" name="pressure" class="form-input"
+                         placeholder="e.g. 5.2" step="0.1" min="0" max="200" required>
+                  <span class="input-badge">1–10 bar</span>
+                </div>
+                <span class="error-msg" id="pressure-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Humidity -->
+              <div class="form-group">
+                <label for="humidity" class="form-label">
+                  <span class="label-title"><i class="fa-solid fa-tint text-cyan"></i> Humidity</span>
+                  <span class="label-unit">%</span>
+                </label>
+                <div class="input-wrap">
+                  <input type="number" id="humidity" name="humidity" class="form-input"
+                         placeholder="e.g. 45.0" step="0.1" min="0" max="100" required>
+                  <span class="input-badge">20–80 %</span>
+                </div>
+                <span class="error-msg" id="humidity-error" aria-live="polite"></span>
+              </div>
+
+              <!-- RPM -->
+              <div class="form-group">
+                <label for="rpm" class="form-label">
+                  <span class="label-title"><i class="fa-solid fa-rotate text-green"></i> RPM</span>
+                  <span class="label-unit">rpm</span>
+                </label>
+                <div class="input-wrap">
+                  <input type="number" id="rpm" name="rpm" class="form-input"
+                         placeholder="e.g. 1950" step="1" min="0" max="10000" required>
+                  <span class="input-badge">500–3500</span>
+                </div>
+                <span class="error-msg" id="rpm-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Current -->
+              <div class="form-group">
+                <label for="current" class="form-label">
+                  <span class="label-title"><i class="fa-solid fa-bolt text-amber"></i> Current</span>
+                  <span class="label-unit">A</span>
+                </label>
+                <div class="input-wrap">
+                  <input type="number" id="current" name="current" class="form-input"
+                         placeholder="e.g. 8.2" step="0.1" min="0" max="500" required>
+                  <span class="input-badge">0.5–15 A</span>
+                </div>
+                <span class="error-msg" id="current-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Voltage -->
+              <div class="form-group">
+                <label for="voltage" class="form-label">
+                  <span class="label-title"><i class="fa-solid fa-plug text-violet"></i> Voltage</span>
+                  <span class="label-unit">V</span>
+                </label>
+                <div class="input-wrap">
+                  <input type="number" id="voltage" name="voltage" class="form-input"
+                         placeholder="e.g. 224.5" step="0.1" min="0" max="1000" required>
+                  <span class="input-badge">200–250 V</span>
+                </div>
+                <span class="error-msg" id="voltage-error" aria-live="polite"></span>
+              </div>
+
+              <!-- Load -->
+              <div class="form-group">
+                <label for="load" class="form-label">
+                  <span class="label-title"><i class="fa-solid fa-gauge-high text-cyan"></i> Load</span>
+                  <span class="label-unit">%</span>
+                </label>
+                <div class="input-wrap">
+                  <input type="number" id="load" name="load" class="form-input"
+                         placeholder="e.g. 54.0" step="0.1" min="0" max="100" required>
+                  <span class="input-badge">0–85 %</span>
+                </div>
+                <span class="error-msg" id="load-error" aria-live="polite"></span>
+              </div>
+
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions mt-4">
+              <button type="button" id="reset-btn" class="btn btn-ghost">
+                <i class="fa-solid fa-rotate-left"></i> Reset Values
+              </button>
+              <button type="submit" id="predict-btn" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-brain"></i> Analyze Equipment Health
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column: Result Card (Hidden until prediction runs) -->
+        <aside class="pred-result-card glass-card" id="result-card" aria-live="polite" aria-label="Prediction Results">
+
+          <!-- Card Header & Status -->
+          <div class="result-header">
+            <div class="result-status-wrap">
+              <div id="result-status-icon" class="result-status-icon normal">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div class="result-title-block">
+                <span class="result-caption">Diagnostic Assessment</span>
+                <h3 id="result-prediction-label" class="result-prediction-label">Normal Operation</h3>
+              </div>
+            </div>
+            <span id="result-risk-badge" class="badge badge-success">🟢 Low Risk</span>
+          </div>
+
+          <!-- Semicircular Confidence Gauge -->
+          <div class="gauge-container text-center my-3">
+            <svg id="confidence-gauge-svg" class="confidence-gauge" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet">
+              <!-- Background Arc -->
+              <path class="gauge-bg" d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke-width="14" stroke-linecap="round"/>
+              <!-- Animated Fill Arc -->
+              <path class="gauge-fill low" d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke-width="14" stroke-linecap="round"
+                    style="stroke-dasharray: 220; stroke-dashoffset: 220;"/>
+              <!-- Gauge Text in Center -->
+              <text x="100" y="85" class="gauge-percent" text-anchor="middle">0%</text>
+              <text x="100" y="105" class="gauge-label" text-anchor="middle">Confidence Score</text>
+            </svg>
+          </div>
+
+          <!-- Probability Distribution Bars -->
+          <div class="result-probabilities mb-3">
+            <h4 class="prob-title text-sm uppercase mb-2"><i class="fa-solid fa-chart-simple text-cyan"></i> Class Probability Distribution</h4>
+            <div class="prob-row">
+              <span class="prob-label">Normal</span>
+              <div class="prob-track">
+                <div id="prob-normal" class="prob-bar bar-normal" style="width: 0%"></div>
+              </div>
+              <span id="prob-normal-val" class="prob-val">0.0%</span>
+            </div>
+            <div class="prob-row">
+              <span class="prob-label">Warning</span>
+              <div class="prob-track">
+                <div id="prob-warning" class="prob-bar bar-warning" style="width: 0%"></div>
+              </div>
+              <span id="prob-warning-val" class="prob-val">0.0%</span>
+            </div>
+            <div class="prob-row">
+              <span class="prob-label">Critical</span>
+              <div class="prob-track">
+                <div id="prob-critical" class="prob-bar bar-critical" style="width: 0%"></div>
+              </div>
+              <span id="prob-critical-val" class="prob-val">0.0%</span>
+            </div>
+          </div>
+
+          <!-- Recommendation Alert Box -->
+          <div id="result-recommendation-box" class="recommendation-box low mb-3">
+            <div id="result-recommendation-title" class="recommendation-title">
+              ✅ Maintenance Recommendation
+            </div>
+            <p id="result-recommendation-text" class="recommendation-text">
+              All sensor readings are operating within nominal thresholds. Continue routine scheduled inspections.
+            </p>
+          </div>
+
+          <!-- Key Anomaly Factors List -->
+          <div class="key-factors-wrap mb-3">
+            <h4 class="factors-title text-sm uppercase mb-2"><i class="fa-solid fa-circle-exclamation text-violet"></i> Sensor Analysis & Deviations</h4>
+            <ul id="key-factors-list" class="key-factors-list" role="list">
+              <li class="key-factor-item">
+                <span class="factor-icon"><i class="fas fa-check"></i></span>
+                <span>All telemetry metrics are currently within nominal engineering tolerances.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Timestamp & Print Actions -->
+          <div class="result-footer border-top pt-3">
+            <div class="result-meta">
+              <span id="result-timestamp" class="result-timestamp text-muted text-xs">Ready for inference</span>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="btn btn-sm btn-ghost" id="print-report-btn" title="Print or save diagnostic report">
+                <i class="fa-solid fa-print"></i> Export Report
+              </button>
+              <button type="button" class="btn btn-sm btn-secondary" id="new-prediction-btn">
+                <i class="fa-solid fa-plus"></i> New Test
+              </button>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- Sensor Baseline Guide Section -->
+      <section class="section mt-5" aria-labelledby="baseline-heading">
+        <div class="card-header mb-3">
+          <h2 id="baseline-heading" class="h4 m-0"><i class="fa-solid fa-book-open-reader text-cyan mr-2"></i> Sensor Baseline Reference Guide</h2>
+          <p class="text-secondary text-sm m-0">Standard industrial equipment operating tolerances modeled in TwinSight.</p>
+        </div>
+        <div class="table-container glass-card">
+          <table class="data-table feature-desc-table" aria-label="Sensor Reference Ranges">
+            <thead>
+              <tr>
+                <th>Sensor Parameter</th>
+                <th>Unit</th>
+                <th>Nominal Range</th>
+                <th>Warning Threshold</th>
+                <th>Critical Limit</th>
+                <th>Failure Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Temperature</strong></td>
+                <td>°C</td>
+                <td><span class="badge badge-success">15.0 – 80.0</span></td>
+                <td><span class="badge badge-warning">80.0 – 100.0</span></td>
+                <td><span class="badge badge-danger">&gt; 100.0</span></td>
+                <td>Bearing friction, winding thermal overload, cooling failure</td>
+              </tr>
+              <tr>
+                <td><strong>Vibration</strong></td>
+                <td>mm/s</td>
+                <td><span class="badge badge-success">0.0 – 5.0</span></td>
+                <td><span class="badge badge-warning">5.0 – 8.0</span></td>
+                <td><span class="badge badge-danger">&gt; 8.0</span></td>
+                <td>Shaft misalignment, rotor unbalance, mechanical looseness</td>
+              </tr>
+              <tr>
+                <td><strong>Pressure</strong></td>
+                <td>bar</td>
+                <td><span class="badge badge-success">1.0 – 10.0</span></td>
+                <td><span class="badge badge-warning">10.0 – 13.0</span></td>
+                <td><span class="badge badge-danger">&gt; 13.0</span></td>
+                <td>Hydraulic valve blockage, manifold obstruction, seal blowout</td>
+              </tr>
+              <tr>
+                <td><strong>Humidity</strong></td>
+                <td>%</td>
+                <td><span class="badge badge-success">20.0 – 80.0</span></td>
+                <td><span class="badge badge-warning">80.0 – 90.0</span></td>
+                <td><span class="badge badge-danger">&gt; 90.0</span></td>
+                <td>Corrosion acceleration, stator electrical breakdown</td>
+              </tr>
+              <tr>
+                <td><strong>RPM</strong></td>
+                <td>rpm</td>
+                <td><span class="badge badge-success">500 – 3500</span></td>
+                <td><span class="badge badge-warning">3500 – 4200</span></td>
+                <td><span class="badge badge-danger">&gt; 4200</span></td>
+                <td>Governor runaway, sudden gear unloading, overspeed damage</td>
+              </tr>
+              <tr>
+                <td><strong>Current</strong></td>
+                <td>A</td>
+                <td><span class="badge badge-success">0.5 – 15.0</span></td>
+                <td><span class="badge badge-warning">15.0 – 20.0</span></td>
+                <td><span class="badge badge-danger">&gt; 20.0</span></td>
+                <td>Stator winding short, rotor stalling, excessive mechanical load</td>
+              </tr>
+              <tr>
+                <td><strong>Voltage</strong></td>
+                <td>V</td>
+                <td><span class="badge badge-success">200 – 250</span></td>
+                <td><span class="badge badge-warning">170 – 200 / 250 – 260</span></td>
+                <td><span class="badge badge-danger">&lt; 170 or &gt; 260</span></td>
+                <td>Power supply sag, brownout stress, surge degradation</td>
+              </tr>
+              <tr>
+                <td><strong>Mechanical Load</strong></td>
+                <td>%</td>
+                <td><span class="badge badge-success">0.0 – 85.0</span></td>
+                <td><span class="badge badge-warning">85.0 – 95.0</span></td>
+                <td><span class="badge badge-danger">&gt; 95.0</span></td>
+                <td>Sustained duty cycle overload, transmission fatigue</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="TwinSight – go to home page">
+            <span class="logo-icon" aria-hidden="true">◈</span>
+            <span class="logo-text">TwinSight</span>
+          </a>
+          <p class="footer-tagline">Industrial Digital Twin Intelligence powered by machine learning and real-time sensor analytics.</p>
+          <p class="footer-copy">&copy; 2024 TwinSight. All rights reserved.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading">Product</h3>
+          <ul role="list">
+            <li><a href="prediction.html"  class="footer-link">Prediction</a></li>
+            <li><a href="performance.html" class="footer-link">Performance</a></li>
+            <li><a href="dataset.html"     class="footer-link">Dataset</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading">Project</h3>
+          <ul role="list">
+            <li><a href="about.html"   class="footer-link">About</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-note"><i class="fa-solid fa-code"></i> Built as an ML research project · Open Source</p>
+        <p class="footer-note"><i class="fa-brands fa-python"></i> Python · Scikit-learn · Flask · Chart.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll back to top of page" title="Scroll to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script src="js/prediction.js"></script>
+</body>
+</html>
+

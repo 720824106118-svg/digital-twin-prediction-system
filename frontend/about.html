@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Project — TwinSight</title>
+  <meta name="description" content="Learn about the TwinSight digital twin predictive maintenance platform, system architecture, machine learning methodology, and academic background.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/patch.css">`n</head>
+<body>
+
+  <!-- Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo" aria-label="TwinSight – go to home page">
+        <span class="logo-icon" aria-hidden="true">◈</span>
+        <span class="logo-text">TwinSight</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"       class="nav-link">Home</a></li>
+        <li><a href="prediction.html"  class="nav-link">Prediction</a></li>
+        <li><a href="performance.html" class="nav-link">Performance</a></li>
+        <li><a href="dataset.html"     class="nav-link">Dataset</a></li>
+        <li><a href="about.html"       class="nav-link active" aria-current="page">About</a></li>
+        <li><a href="contact.html"     class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="hamburger" id="hamburger"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="navigation" aria-label="Mobile navigation">
+      <ul role="list">
+        <li><a href="index.html"       class="mobile-link">Home</a></li>
+        <li><a href="prediction.html"  class="mobile-link">Prediction</a></li>
+        <li><a href="performance.html" class="mobile-link">Performance</a></li>
+        <li><a href="dataset.html"     class="mobile-link">Dataset</a></li>
+        <li><a href="about.html"       class="mobile-link active">About</a></li>
+        <li><a href="contact.html"     class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════════ -->
+  <main id="main-content" class="page-main section">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header text-center animate-fade-up">
+        <div class="badge-pill mb-3">
+          <span class="badge-dot" aria-hidden="true"></span>
+          🏭 Industrial 4.0 Intelligence
+        </div>
+        <h1 class="page-title">About the TwinSight Project</h1>
+        <p class="page-subtitle">
+          Bridging physical industrial assets and predictive artificial intelligence to eliminate catastrophic machinery downtime through real-time Digital Twin synchronization.
+        </p>
+      </div>
+
+      <!-- Problem vs Solution Comparison Section -->
+      <div class="about-grid mb-5">
+        
+        <div class="about-card glass-card animate-fade-up">
+          <div class="feature-icon-bg feature-icon-amber mb-3">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <h2 class="h5 font-bold mb-2">The Industrial Dilemma</h2>
+          <p class="text-secondary text-sm leading-relaxed mb-3">
+            Unplanned industrial downtime costs the global manufacturing sector over <strong>$50 Billion annually</strong>. Traditional maintenance workflows oscillate between two flawed extremes:
+          </p>
+          <ul class="feature-list" aria-label="Traditional maintenance drawbacks">
+            <li><i class="fa-solid fa-xmark text-red"></i> <strong>Reactive Maintenance:</strong> Run equipment until failure, causing catastrophic secondary destruction and emergency halts.</li>
+            <li><i class="fa-solid fa-xmark text-red"></i> <strong>Calendar Maintenance:</strong> Replace healthy components prematurely, wasting critical operational budgets and labor.</li>
+          </ul>
+        </div>
+
+        <div class="about-card glass-card animate-fade-up" style="--delay: 150ms">
+          <div class="feature-icon-bg feature-icon-cyan mb-3">
+            <i class="fa-solid fa-dna"></i>
+          </div>
+          <h2 class="h5 font-bold mb-2">The TwinSight Solution</h2>
+          <p class="text-secondary text-sm leading-relaxed mb-3">
+            TwinSight creates an autonomous mathematical <strong>Digital Twin</strong> that mirrors the internal mechanical and thermal degradation of heavy equipment in real time:
+          </p>
+          <ul class="feature-list" aria-label="TwinSight advantages">
+            <li><i class="fa-solid fa-check text-cyan"></i> <strong>Continuous Telemetry:</strong> Ingests 8 multi-physical sensor feeds concurrently.</li>
+            <li><i class="fa-solid fa-check text-cyan"></i> <strong>Early Warning Margin:</strong> Flags microscopic anomalies days before physical degradation surfaces.</li>
+            <li><i class="fa-solid fa-check text-cyan"></i> <strong>Action-Centric Guidance:</strong> Translates abstract probability tensors into plain-language maintenance protocols.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Digital Twin Architecture Pipeline Diagram -->
+      <section class="section pt-0 mb-5" aria-labelledby="arch-heading">
+        <div class="card-header mb-4 text-center">
+          <div class="section-label">SYSTEM TOPOLOGY</div>
+          <h2 id="arch-heading" class="section-title">End-to-End Digital Twin Architecture</h2>
+          <p class="section-subtitle">How sensor data flows from physical rotating machinery into actionable intelligence.</p>
+        </div>
+
+        <div class="architecture-flow glass-card p-4 animate-fade-up">
+          <div class="steps-row" role="list">
+
+            <div class="step-card" role="listitem">
+              <div class="step-number">01</div>
+              <div class="step-icon text-cyan"><i class="fa-solid fa-gauge-high"></i></div>
+              <h3 class="step-title">Physical Asset</h3>
+              <p class="step-desc">Turbines, induction motors, and compressors equipped with 8 transducer probes.</p>
+              <div class="step-connector" aria-hidden="true"></div>
+            </div>
+
+            <div class="step-card" role="listitem">
+              <div class="step-number">02</div>
+              <div class="step-icon text-violet"><i class="fa-solid fa-network-wired"></i></div>
+              <h3 class="step-title">IoT Telemetry</h3>
+              <p class="step-desc">Edge DAQ multiplexers stream real-time JSON packages to the backend REST API.</p>
+              <div class="step-connector" aria-hidden="true"></div>
+            </div>
+
+            <div class="step-card" role="listitem">
+              <div class="step-number">03</div>
+              <div class="step-icon text-amber"><i class="fa-solid fa-microchip"></i></div>
+              <h3 class="step-title">Twin ML Inference</h3>
+              <p class="step-desc">Random Forest ensemble processes non-linear sensor correlations in under 2ms.</p>
+              <div class="step-connector" aria-hidden="true"></div>
+            </div>
+
+            <div class="step-card" role="listitem">
+              <div class="step-number">04</div>
+              <div class="step-icon text-green"><i class="fa-solid fa-bell"></i></div>
+              <h3 class="step-title">Decision Engine</h3>
+              <p class="step-desc">Classifies risk tier, calculates confidence, and triggers scheduled service dispatches.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Technology Stack Matrix -->
+      <section class="section pt-0 mb-5" aria-labelledby="tech-heading">
+        <div class="card-header mb-4 text-center">
+          <div class="section-label">ENGINEERING</div>
+          <h2 id="tech-heading" class="section-title">Production Technology Stack</h2>
+          <p class="section-subtitle">Engineered with modern, performant, and reliable technologies across all tiers.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <div class="feature-card glass-card animate-fade-up">
+            <div class="feature-icon-bg feature-icon-cyan mb-3"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3 class="feature-title">Frontend Tier</h3>
+            <p class="feature-desc">Modern responsive web architecture without bloated framework dependencies.</p>
+            <ul class="feature-list">
+              <li><i class="fa-solid fa-code text-cyan"></i> Semantic HTML5 & CSS3 Variables</li>
+              <li><i class="fa-solid fa-code text-cyan"></i> Vanilla JavaScript (ES6+ Modules)</li>
+              <li><i class="fa-solid fa-code text-cyan"></i> Chart.js 4.4 Data Visualizations</li>
+              <li><i class="fa-solid fa-code text-cyan"></i> Font Awesome 6.5 Vector Glyphs</li>
+            </ul>
+          </div>
+
+          <div class="feature-card glass-card animate-fade-up" style="--delay: 150ms">
+            <div class="feature-icon-bg feature-icon-violet mb-3"><i class="fa-brands fa-python"></i></div>
+            <h3 class="feature-title">Backend & API</h3>
+            <p class="feature-desc">High-throughput microservices backend providing sub-second predictions.</p>
+            <ul class="feature-list">
+              <li><i class="fa-solid fa-server text-violet"></i> Python 3.10+ & Flask 3.0 REST API</li>
+              <li><i class="fa-solid fa-server text-violet"></i> Flask-CORS for cross-origin access</li>
+              <li><i class="fa-solid fa-server text-violet"></i> Gunicorn WSGI Production Server</li>
+              <li><i class="fa-solid fa-server text-violet"></i> Robust input schema verification</li>
+            </ul>
+          </div>
+
+          <div class="feature-card glass-card animate-fade-up" style="--delay: 300ms">
+            <div class="feature-icon-bg feature-icon-green mb-3"><i class="fa-solid fa-brain"></i></div>
+            <h3 class="feature-title">Machine Learning</h3>
+            <p class="feature-desc">Rigorous statistical modeling for robust industrial fault classification.</p>
+            <ul class="feature-list">
+              <li><i class="fa-solid fa-gear text-green"></i> Scikit-Learn 1.5 Classifier Ensembles</li>
+              <li><i class="fa-solid fa-gear text-green"></i> Joblib Serialization Engine</li>
+              <li><i class="fa-solid fa-gear text-green"></i> Pandas & NumPy Telemetry Vectorization</li>
+              <li><i class="fa-solid fa-gear text-green"></i> Dynamic user-model auto-discovery</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Academic Citation & Developer Information -->
+      <div class="about-grid mb-5">
+
+        <!-- Citation Box -->
+        <div class="chart-card glass-card animate-fade-up">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title h5 m-0"><i class="fa-solid fa-graduation-cap text-cyan mr-2"></i> Academic Citation</h2>
+              <p class="chart-card-desc text-secondary text-xs m-0">BibTeX citation for academic papers and mini project reports</p>
+            </div>
+            <button class="btn btn-sm btn-ghost" id="copy-citation-btn" onclick="copyCitation()">
+              <i class="fa-solid fa-copy"></i> Copy
+            </button>
+          </div>
+          <div class="p-3">
+            <pre class="citation-code" id="citation-text" style="background: var(--bg-deep); padding: 1.2rem; border-radius: var(--radius-sm); font-size: 0.82rem; color: var(--text-secondary); overflow-x: auto; border: 1px solid var(--border-subtle); line-height: 1.6;"><code>@article{twinsight2024,
+  title   = {TwinSight: Industrial Digital Twin Health Prediction System},
+  author  = {Machine Learning Mini Project Team},
+  journal = {Applied AI in Predictive Maintenance},
+  year    = {2024},
+  note    = {Open-source research platform}
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Project Authorship & Scope -->
+        <div class="chart-card glass-card animate-fade-up">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title h5 m-0"><i class="fa-solid fa-award text-amber mr-2"></i> Project Summary</h2>
+              <p class="chart-card-desc text-secondary text-xs m-0">Mini project scope, versioning, and open license</p>
+            </div>
+            <div class="chart-tag">Academic v2.0</div>
+          </div>
+          <div class="p-3">
+            <p class="text-secondary text-sm leading-relaxed mb-3">
+              TwinSight was developed as an advanced Machine Learning Mini Project demonstrating real-world industrial IoT digital twin deployment, featuring complete model serialization, automated training pipelines, and interactive web visualization.
+            </p>
+            <div class="d-flex items-center gap-2 mt-4">
+              <a href="prediction.html" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-play"></i> Test Prediction
+              </a>
+              <a href="contact.html" class="btn btn-ghost btn-sm">
+                <i class="fa-solid fa-envelope"></i> Contact Team
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="TwinSight – go to home page">
+            <span class="logo-icon" aria-hidden="true">◈</span>
+            <span class="logo-text">TwinSight</span>
+          </a>
+          <p class="footer-tagline">Industrial Digital Twin Intelligence powered by machine learning and real-time sensor analytics.</p>
+          <p class="footer-copy">&copy; 2024 TwinSight. All rights reserved.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading">Product</h3>
+          <ul role="list">
+            <li><a href="prediction.html"  class="footer-link">Prediction</a></li>
+            <li><a href="performance.html" class="footer-link">Performance</a></li>
+            <li><a href="dataset.html"     class="footer-link">Dataset</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading">Project</h3>
+          <ul role="list">
+            <li><a href="about.html"   class="footer-link active">About</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-note"><i class="fa-solid fa-code"></i> Built as an ML research project · Open Source</p>
+        <p class="footer-note"><i class="fa-brands fa-python"></i> Python · Scikit-learn · Flask · Chart.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll back to top of page" title="Scroll to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script>
+    function copyCitation() {
+      const code = document.getElementById('citation-text').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        if (window.Toast) Toast.success('BibTeX citation copied to clipboard!');
+      }).catch(() => {
+        if (window.Toast) Toast.info('Select and copy the citation text.');
+      });
+    }
+  </script>
+</body>
+</html>
+

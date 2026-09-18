@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dataset Explorer — TwinSight</title>
+  <meta name="description" content="Detailed analysis of the 5,000-record industrial digital twin sensor dataset, feature distributions, missing value handling, and sample telemetry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/patch.css">`n</head>
+<body>
+
+  <!-- Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo" aria-label="TwinSight – go to home page">
+        <span class="logo-icon" aria-hidden="true">◈</span>
+        <span class="logo-text">TwinSight</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"       class="nav-link">Home</a></li>
+        <li><a href="prediction.html"  class="nav-link">Prediction</a></li>
+        <li><a href="performance.html" class="nav-link">Performance</a></li>
+        <li><a href="dataset.html"     class="nav-link active" aria-current="page">Dataset</a></li>
+        <li><a href="about.html"       class="nav-link">About</a></li>
+        <li><a href="contact.html"     class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="hamburger" id="hamburger"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="navigation" aria-label="Mobile navigation">
+      <ul role="list">
+        <li><a href="index.html"       class="mobile-link">Home</a></li>
+        <li><a href="prediction.html"  class="mobile-link">Prediction</a></li>
+        <li><a href="performance.html" class="mobile-link">Performance</a></li>
+        <li><a href="dataset.html"     class="mobile-link active">Dataset</a></li>
+        <li><a href="about.html"       class="mobile-link">About</a></li>
+        <li><a href="contact.html"     class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════════ -->
+  <main id="main-content" class="page-main section">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header text-center animate-fade-up">
+        <div class="badge-pill mb-3">
+          <span class="badge-dot" aria-hidden="true"></span>
+          🗄️ Multi-Sensor Telemetry Corpus
+        </div>
+        <h1 class="page-title">Dataset Architecture & Explorer</h1>
+        <p class="page-subtitle">
+          In-depth exploratory data analysis of the 5,000 industrial machine telemetry instances comprising 8 continuous physical sensor features and tri-class ground-truth condition labels.
+        </p>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="metrics-grid mb-5" role="list" aria-label="Dataset Key Metrics">
+        
+        <div class="metric-card glass-card animate-fade-up" role="listitem">
+          <div class="metric-header">
+            <span class="metric-label">Total Records</span>
+            <div class="metric-icon-wrap cyan"><i class="fa-solid fa-database"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value" id="dataset-total-records">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-badge">Sample Size</span>
+            <span class="metric-sub">5,000 observations</span>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card animate-fade-up" role="listitem" style="--delay: 100ms">
+          <div class="metric-header">
+            <span class="metric-label">Dimensionality</span>
+            <div class="metric-icon-wrap violet"><i class="fa-solid fa-table-columns"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value" id="dataset-total-features">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-badge">Features</span>
+            <span class="metric-sub">8 sensors + 1 target</span>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card animate-fade-up" role="listitem" style="--delay: 200ms">
+          <div class="metric-header">
+            <span class="metric-label">Missing Values</span>
+            <div class="metric-icon-wrap amber"><i class="fa-solid fa-filter-circle-xmark"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value" id="dataset-missing-values">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-badge">Imputed</span>
+            <span class="metric-sub">Median strategy applied</span>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card animate-fade-up" role="listitem" style="--delay: 300ms">
+          <div class="metric-header">
+            <span class="metric-label">Telemetry Source</span>
+            <div class="metric-icon-wrap green"><i class="fa-solid fa-file-csv"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value text-sm font-semibold" id="dataset-data-source">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-badge">Storage</span>
+            <span class="metric-sub">backend/data/dataset.csv</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Class Distribution & Dataset Overview (2-Col) -->
+      <div class="charts-row mb-5">
+        
+        <!-- Doughnut: Class Proportions -->
+        <div class="chart-card glass-card animate-fade-up">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title h5 m-0"><i class="fa-solid fa-chart-pie text-cyan mr-2"></i> Class Imbalance Breakdown</h2>
+              <p class="chart-card-desc text-secondary text-xs m-0">Tri-tier operating state frequency distribution</p>
+            </div>
+            <div class="chart-tag">3 Classes</div>
+          </div>
+          <div class="chart-canvas-wrap" style="height: 280px; position: relative;">
+            <canvas id="class-dist-chart" aria-label="Class Distribution Chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Collection Methodology Card -->
+        <div class="chart-card glass-card animate-fade-up">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title h5 m-0"><i class="fa-solid fa-circle-info text-violet mr-2"></i> Sensor Acquisition Protocol</h2>
+              <p class="chart-card-desc text-secondary text-xs m-0">Standardized sampling rate, sensor types, and data hygiene</p>
+            </div>
+            <div class="chart-tag">Industrial IoT</div>
+          </div>
+          <div class="p-3">
+            <div class="benefit-points" style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="d-flex items-start gap-3">
+                <div class="feature-icon-bg feature-icon-cyan" style="width:36px; height:36px; min-width:36px; font-size:0.9rem;" aria-hidden="true">
+                  <i class="fa-solid fa-satellite-dish"></i>
+                </div>
+                <div>
+                  <h3 class="h6 m-0 font-bold">100 Hz High-Frequency Sampling</h3>
+                  <p class="text-secondary text-xs m-0 mt-1">Accelerometers and thermal thermocouples sampled across sustained manufacturing operating shifts.</p>
+                </div>
+              </div>
+              <div class="d-flex items-start gap-3">
+                <div class="feature-icon-bg feature-icon-violet" style="width:36px; height:36px; min-width:36px; font-size:0.9rem;" aria-hidden="true">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <h3 class="h6 m-0 font-bold">Real-World Noise Injection</h3>
+                  <p class="text-secondary text-xs m-0 mt-1">Gaussian sensor drift and sporadic signal dropouts added to mimic hostile shopfloor interference.</p>
+                </div>
+              </div>
+              <div class="d-flex items-start gap-3">
+                <div class="feature-icon-bg feature-icon-amber" style="width:36px; height:36px; min-width:36px; font-size:0.9rem;" aria-hidden="true">
+                  <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <div>
+                  <h3 class="h6 m-0 font-bold">Stratified Failure Labeling</h3>
+                  <p class="text-secondary text-xs m-0 mt-1">Validated by senior vibration analysts into Normal (60%), Warning (25%), and Critical (15%) states.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Feature Distributions Grid (Mini Histograms) -->
+      <section class="section pt-0 mb-5" aria-labelledby="dist-heading">
+        <div class="card-header mb-3">
+          <h2 id="dist-heading" class="h4 m-0"><i class="fa-solid fa-chart-simple text-cyan mr-2"></i> Sensor Feature Density Distributions</h2>
+          <p class="text-secondary text-sm m-0">Empirical distribution curves and central tendency metrics for each of the 8 monitored parameters.</p>
+        </div>
+        <div class="dist-charts-grid" id="sensor-dist-grid">
+          <!-- Populated by dataset.js -->
+          <div class="text-center text-muted p-4"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Generating distribution plots...</div>
+        </div>
+      </section>
+
+      <!-- Parametric Descriptive Statistics Table -->
+      <section class="section pt-0 mb-5" aria-labelledby="stats-heading">
+        <div class="card-header mb-3">
+          <h2 id="stats-heading" class="h4 m-0"><i class="fa-solid fa-calculator text-violet mr-2"></i> Parametric Summary Statistics</h2>
+          <p class="text-secondary text-sm m-0">Statistical moments calculated over the entire dataset corpus.</p>
+        </div>
+        <div class="table-container glass-card">
+          <table class="data-table" aria-label="Feature Statistics Summary">
+            <thead>
+              <tr>
+                <th>Feature Name</th>
+                <th>Unit</th>
+                <th>Data Type</th>
+                <th>Min</th>
+                <th>Max</th>
+                <th>Mean (μ)</th>
+                <th>Std Dev (σ)</th>
+                <th>Median</th>
+                <th>Missing</th>
+              </tr>
+            </thead>
+            <tbody id="sensor-stats-tbody">
+              <!-- Populated by dataset.js -->
+              <tr><td colspan="9" class="text-center text-muted p-4">Loading summary statistics...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Interactive Sample Telemetry Records Table -->
+      <section class="section pt-0" aria-labelledby="sample-heading">
+        <div class="card-header mb-3">
+          <h2 id="sample-heading" class="h4 m-0"><i class="fa-solid fa-table text-green mr-2"></i> Interactive Telemetry Records Explorer</h2>
+          <p class="text-secondary text-sm m-0">Filter, search, inspect, and export sample telemetry rows from the dataset.</p>
+        </div>
+
+        <!-- Table Toolbar -->
+        <div class="table-toolbar glass-card p-3 mb-3">
+          <div class="d-flex items-center gap-3 flex-wrap flex-1">
+            <div class="table-search-wrap">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="sample-table-search" class="table-search" placeholder="Search across all fields...">
+            </div>
+            <div class="filter-select-wrap">
+              <select id="sample-table-filter" class="form-input py-1 px-3 text-sm" style="min-width: 150px;">
+                <option value="all">All States</option>
+                <option value="normal">Normal Only</option>
+                <option value="warning">Warning Only</option>
+                <option value="critical">Critical Only</option>
+              </select>
+            </div>
+          </div>
+          <div class="d-flex items-center gap-3">
+            <span class="table-info" id="table-records-info">Showing records</span>
+            <button type="button" class="btn btn-sm btn-secondary" id="export-sample-csv">
+              <i class="fa-solid fa-download"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container glass-card">
+          <table class="data-table" aria-label="Sample Telemetry Records">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Temp (°C)</th>
+                <th>Vibration (mm/s)</th>
+                <th>Pressure (bar)</th>
+                <th>Humidity (%)</th>
+                <th>RPM</th>
+                <th>Current (A)</th>
+                <th>Voltage (V)</th>
+                <th>Load (%)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="sample-table-tbody">
+              <!-- Populated by dataset.js -->
+              <tr><td colspan="10" class="text-center text-muted p-4">Loading sample records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="sample-pagination">
+          <!-- Populated by dataset.js -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="TwinSight – go to home page">
+            <span class="logo-icon" aria-hidden="true">◈</span>
+            <span class="logo-text">TwinSight</span>
+          </a>
+          <p class="footer-tagline">Industrial Digital Twin Intelligence powered by machine learning and real-time sensor analytics.</p>
+          <p class="footer-copy">&copy; 2024 TwinSight. All rights reserved.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading">Product</h3>
+          <ul role="list">
+            <li><a href="prediction.html"  class="footer-link">Prediction</a></li>
+            <li><a href="performance.html" class="footer-link">Performance</a></li>
+            <li><a href="dataset.html"     class="footer-link active">Dataset</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading">Project</h3>
+          <ul role="list">
+            <li><a href="about.html"   class="footer-link">About</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-note"><i class="fa-solid fa-code"></i> Built as an ML research project · Open Source</p>
+        <p class="footer-note"><i class="fa-brands fa-python"></i> Python · Scikit-learn · Flask · Chart.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll back to top of page" title="Scroll to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dataset.js"></script>
+</body>
+</html>
+

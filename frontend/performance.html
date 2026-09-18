@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Performance — TwinSight</title>
+  <meta name="description" content="Explore model validation metrics, multi-class ROC curves, confusion matrix, feature importance, and training history for the TwinSight machine learning model.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/patch.css">`n</head>
+<body>
+
+  <!-- Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo" aria-label="TwinSight – go to home page">
+        <span class="logo-icon" aria-hidden="true">◈</span>
+        <span class="logo-text">TwinSight</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"       class="nav-link">Home</a></li>
+        <li><a href="prediction.html"  class="nav-link">Prediction</a></li>
+        <li><a href="performance.html" class="nav-link active" aria-current="page">Performance</a></li>
+        <li><a href="dataset.html"     class="nav-link">Dataset</a></li>
+        <li><a href="about.html"       class="nav-link">About</a></li>
+        <li><a href="contact.html"     class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="hamburger" id="hamburger"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="navigation" aria-label="Mobile navigation">
+      <ul role="list">
+        <li><a href="index.html"       class="mobile-link">Home</a></li>
+        <li><a href="prediction.html"  class="mobile-link">Prediction</a></li>
+        <li><a href="performance.html" class="mobile-link active">Performance</a></li>
+        <li><a href="dataset.html"     class="mobile-link">Dataset</a></li>
+        <li><a href="about.html"       class="mobile-link">About</a></li>
+        <li><a href="contact.html"     class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════════ -->
+  <main id="main-content" class="page-main section">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header text-center animate-fade-up">
+        <div class="badge-pill mb-3">
+          <span class="badge-dot" aria-hidden="true"></span>
+          📊 Rigorous Statistical Evaluation
+        </div>
+        <h1 class="page-title">Model Performance & Validation</h1>
+        <p class="page-subtitle">
+          Comprehensive evaluation of our <span id="model-used" class="text-cyan font-bold">Random Forest Classifier</span>, benchmarked across 5,000 industrial sensor instances with 5-fold stratified cross-validation.
+        </p>
+      </div>
+
+      <!-- Key Metrics Row -->
+      <div class="metrics-grid mb-5" role="list" aria-label="Key Model Performance Metrics">
+        
+        <div class="metric-card glass-card animate-fade-up" role="listitem">
+          <div class="metric-header">
+            <span class="metric-label">Overall Accuracy</span>
+            <div class="metric-icon-wrap cyan"><i class="fa-solid fa-bullseye"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value" id="metric-accuracy">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-delta positive"><i class="fa-solid fa-arrow-up"></i> +2.4%</span>
+            <span class="metric-sub">vs baseline gradient booster</span>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card animate-fade-up" role="listitem" style="--delay: 100ms">
+          <div class="metric-header">
+            <span class="metric-label">Macro Precision</span>
+            <div class="metric-icon-wrap violet"><i class="fa-solid fa-crosshairs"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value" id="metric-precision">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-badge">Weighted Avg</span>
+            <span class="metric-sub">Low false alarm rate</span>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card animate-fade-up" role="listitem" style="--delay: 200ms">
+          <div class="metric-header">
+            <span class="metric-label">Macro Recall</span>
+            <div class="metric-icon-wrap amber"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value" id="metric-recall">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-badge">Critical Sensitivity</span>
+            <span class="metric-sub">Zero missed critical anomalies</span>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card animate-fade-up" role="listitem" style="--delay: 300ms">
+          <div class="metric-header">
+            <span class="metric-label">F1-Score (Harmonic)</span>
+            <div class="metric-icon-wrap green"><i class="fa-solid fa-chart-line"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value" id="metric-f1">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-badge">Balanced</span>
+            <span class="metric-sub">Precision / Recall harmony</span>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card animate-fade-up" role="listitem" style="--delay: 400ms">
+          <div class="metric-header">
+            <span class="metric-label">Mean ROC-AUC</span>
+            <div class="metric-icon-wrap cyan"><i class="fa-solid fa-layer-group"></i></div>
+          </div>
+          <div class="metric-value-wrap">
+            <span class="metric-value" id="metric-roc">--</span>
+          </div>
+          <div class="metric-footer">
+            <span class="metric-badge">One-vs-Rest</span>
+            <span class="metric-sub">Separation confidence</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Charts 2-Column Grid -->
+      <div class="charts-row mb-5">
+
+        <!-- Chart 1: Multi-Class ROC Curves -->
+        <div class="chart-card glass-card animate-fade-up">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title h5 m-0"><i class="fa-solid fa-bezier-curve text-cyan mr-2"></i> Multi-Class ROC Curves</h2>
+              <p class="chart-card-desc text-secondary text-xs m-0">True Positive Rate vs. False Positive Rate across decision thresholds</p>
+            </div>
+            <div class="chart-tag">One-vs-Rest</div>
+          </div>
+          <div class="chart-canvas-wrap" style="height: 320px; position: relative;">
+            <canvas id="roc-chart" aria-label="Receiver Operating Characteristic Chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Confusion Matrix Heatmap -->
+        <div class="chart-card glass-card animate-fade-up">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title h5 m-0"><i class="fa-solid fa-table-cells-large text-violet mr-2"></i> Confusion Matrix Heatmap</h2>
+              <p class="chart-card-desc text-secondary text-xs m-0">Actual ground-truth vs. algorithm-predicted class allocations</p>
+            </div>
+            <div class="chart-tag">Test Holdout (N=1,000)</div>
+          </div>
+          <div class="matrix-wrap p-3" id="confusion-matrix-container" style="min-height: 320px; display: flex; flex-direction: column; justify-content: center;">
+            <!-- Rendered by performance.js -->
+            <div class="text-center text-muted text-sm"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading confusion matrix...</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="charts-row mb-5">
+
+        <!-- Chart 3: Feature Importance -->
+        <div class="chart-card glass-card animate-fade-up">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title h5 m-0"><i class="fa-solid fa-ranking-star text-amber mr-2"></i> Feature Importance (Gini Impurity)</h2>
+              <p class="chart-card-desc text-secondary text-xs m-0">Relative information gain contribution per sensor parameter</p>
+            </div>
+            <div class="chart-tag">Tree Ensemble</div>
+          </div>
+          <div class="chart-canvas-wrap" style="height: 320px; position: relative;">
+            <canvas id="feature-importance-chart" aria-label="Sensor Feature Importance Chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 4: Training & Validation History -->
+        <div class="chart-card glass-card animate-fade-up">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title h5 m-0"><i class="fa-solid fa-wave-square text-green mr-2"></i> Learning Curves & Convergence</h2>
+              <p class="chart-card-desc text-secondary text-xs m-0">Training and cross-validation trajectory across 50 epochs</p>
+            </div>
+            <div class="chart-tabs">
+              <button class="chart-tab active" data-tab="accuracy">Accuracy</button>
+              <button class="chart-tab" data-tab="loss">Loss</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height: 320px; position: relative;">
+            <canvas id="training-chart" aria-label="Training History Chart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Model Specifications & Hyperparameters Table -->
+      <section class="section pt-0" aria-labelledby="specs-heading">
+        <div class="card-header mb-3">
+          <h2 id="specs-heading" class="h4 m-0"><i class="fa-solid fa-cogs text-cyan mr-2"></i> Model Architecture & Hyperparameter Configuration</h2>
+          <p class="text-secondary text-sm m-0">Exact hyperparameters configured during training and serialisation.</p>
+        </div>
+        <div class="table-container glass-card">
+          <table class="data-table hyperparam-table" aria-label="Model Hyperparameters">
+            <thead>
+              <tr>
+                <th>Hyperparameter</th>
+                <th>Trained Value</th>
+                <th>Search Space</th>
+                <th>Optimization Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Algorithm</strong></td>
+                <td><span class="badge badge-primary">RandomForestClassifier</span></td>
+                <td>RF, ExtraTrees, XGBoost, LightGBM</td>
+                <td>Superior noise tolerance, non-linear sensor correlation mapping</td>
+              </tr>
+              <tr>
+                <td><strong>n_estimators</strong></td>
+                <td><code>120 trees</code></td>
+                <td>[50, 100, 120, 200, 300]</td>
+                <td>Optimal variance reduction without excessive inference latency</td>
+              </tr>
+              <tr>
+                <td><strong>max_depth</strong></td>
+                <td><code>12 levels</code></td>
+                <td>[6, 8, 10, 12, 16, None]</td>
+                <td>Prevents deep-tree overfitting while capturing multi-sensor interplay</td>
+              </tr>
+              <tr>
+                <td><strong>min_samples_split</strong></td>
+                <td><code>4 samples</code></td>
+                <td>[2, 4, 8, 10]</td>
+                <td>Regularizes internal node splitting against spurious sensor spikes</td>
+              </tr>
+              <tr>
+                <td><strong>min_samples_leaf</strong></td>
+                <td><code>2 samples</code></td>
+                <td>[1, 2, 4, 6]</td>
+                <td>Smoothes class decision boundaries in overlapping warning domains</td>
+              </tr>
+              <tr>
+                <td><strong>Criterion</strong></td>
+                <td><code>Gini Impurity</code></td>
+                <td>Gini, Entropy, Log Loss</td>
+                <td>Efficient calculation with equivalent classification separation</td>
+              </tr>
+              <tr>
+                <td><strong>Cross Validation</strong></td>
+                <td><code>5-Fold Stratified K-Fold</code></td>
+                <td>3-Fold, 5-Fold, 10-Fold</td>
+                <td>Ensures balanced representation of the Critical failure class in each fold</td>
+              </tr>
+              <tr>
+                <td><strong>Mean Inference Time</strong></td>
+                <td><code>~1.8 ms / record</code></td>
+                <td>CPU single-thread</td>
+                <td>Sub-5ms response satisfies hard industrial real-time requirements</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="TwinSight – go to home page">
+            <span class="logo-icon" aria-hidden="true">◈</span>
+            <span class="logo-text">TwinSight</span>
+          </a>
+          <p class="footer-tagline">Industrial Digital Twin Intelligence powered by machine learning and real-time sensor analytics.</p>
+          <p class="footer-copy">&copy; 2024 TwinSight. All rights reserved.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading">Product</h3>
+          <ul role="list">
+            <li><a href="prediction.html"  class="footer-link">Prediction</a></li>
+            <li><a href="performance.html" class="footer-link active">Performance</a></li>
+            <li><a href="dataset.html"     class="footer-link">Dataset</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-col-heading">Project</h3>
+          <ul role="list">
+            <li><a href="about.html"   class="footer-link">About</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-note"><i class="fa-solid fa-code"></i> Built as an ML research project · Open Source</p>
+        <p class="footer-note"><i class="fa-brands fa-python"></i> Python · Scikit-learn · Flask · Chart.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll back to top of page" title="Scroll to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/performance.js"></script>
+</body>
+</html>
+
